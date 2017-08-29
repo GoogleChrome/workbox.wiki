@@ -141,3 +141,5 @@ export default {
 ```
 
 This allows the module and browser bundles to have matching module structure.
+
+> If you are curious to learn more regarding the `.mjs` extension please read: https://github.com/nodejs/node-eps/blob/master/002-es-modules.md
