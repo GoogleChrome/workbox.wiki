@@ -84,7 +84,7 @@ For example, `workbox-routing` wanting to throw a `WorkboxError`, which is in th
 
 ```javascript
 // Inside of a file in workbox-routing
-import WorkboxError from 'workbox-core/internal/WorkboxError';
+import WorkboxError from 'workbox-core/internal/WorkboxError.mjs';
 
 throw new WorkboxError('error-code');
 ```
@@ -95,11 +95,11 @@ There are a few scenarios to consider in terms of how this works as an ES2015 mo
 **Running as a browser iife**: When `workbox-core` is build, the browser entry file (discussed below) will be generated resulting in the global namespace `google.workbox.core.internal.WorkboxErrors` existing. When `workbox-routing` is build by Rollup, the Rollup build config will mark all `workbox-*` modules as dependencies, meaning no module will have it's code inlined. The Rollup configs `globals` option will be set up to replace `workbox-core/internal/WorkboxError` with the global namespace `google.workbox.core.internal.WorkboxError`.
 
 ```javascript
-import WorkboxError from 'workbox-core/internal/WorkboxError';
+import WorkboxError from 'workbox-core/internal/WorkboxError.mjs';
 
 // Will Become
 
-const WorkboxError = google.workbox.core.internal.WorkboxError
+const WorkboxError = google.workbox.core.internal.WorkboxError;
 ```
 
 All of this means we'll have shared code between modules and a more consistent explanation for API's and module code.
