@@ -46,3 +46,13 @@ router.cacheDidUpdate(cacheName, request, cachesRedponse, newResponse);
         cacheDidUpdate: (values) => console.log(values),
     }
     ```
+
+## Service Worker Event Listeners
+
+Whenever one of our modules registers an event listener, we are blocking developers from being able to use modules in their own codes execution flow. This is a subtle problem that is easy to over look.
+
+To overcome this, our styleguide dictates that no service worker events should be registered in the classes of a module and must only be registered in the default export of a module.
+
+This means that:
+1.) We are forced to make it possible for developers to use our lower level classes as we are doing it ourselves in the default export.
+2.) We are forced to make sane API's to work with events.
