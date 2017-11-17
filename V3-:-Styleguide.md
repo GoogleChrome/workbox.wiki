@@ -57,10 +57,27 @@ This means that:
 1.) We are forced to make it possible for developers to use our lower level classes as we are doing it ourselves in the default export.
 2.) We are forced to make sane API's to work with events.
 
-## Plugins
+## Plugins in SW
 
-A number of modules exist as both a standalone class and as a plugin that wraps the class with a lifecycle callback interface. Instead of extending the base class, the plugin should take in the parameters required to construct the base class and create its own internal instance for use inside of the lifecycle callback.
+🎉 **Good**
+```js
+class SomeClassPlugin {
+  constructor(arg1, arg2) {
+    this._someInstance = new SomeClass(arg1, arg2);
+  }
+ 
+  ...
+}
+```
 
-This ensures that methods which exist in the standalone class which are *not* meant to be called as lifecycle callbacks won't accidentally be treated as such when a plugin is used. A lifecycle callback method needs to be explicitly exposed via the plugin class.
+☠️ **Bad**
+```js
+class SomeClassPlugin extends SomeClass {
+  ...
+}
+```
 
-For a concrete example, see the [`CacheableResponsePlugin`'s implementation](https://github.com/GoogleChrome/workbox/blob/43a2d5676d255721870dd010bd527929024b4bed/packages/workbox-cacheable-response/CacheableResponsePlugin.mjs#L39).
+*Reasoning*
+Modules that provide a standalone class and plugin should **not** have the plugin extend the standalone class.
+
+This way, should any method in the standalone class have the same name as a lifecycle callback, it won't be inadvertently used when it's exposed via the Plugin. Plus it keeps the API surface of the plugin clean.
