@@ -11,7 +11,7 @@ This is an overview of how the `workbox-webpack-plugin` interacts with a webpack
 > which are loaded on demand. Some other bundlers call them “layers”, “rollups”, or “fragments”. This 
 > feature is called “code splitting”.
 
-webpack includes metadata about "chunks" as part of its compilation output. This metadata includes a chunk's name (if one was configured) as well as an array of output file names that belong to that chunk. It represents a logical grouping of related files.
+webpack includes metadata about "chunks" as part of its [compilation output](https://github.com/webpack/webpack/blob/5edc7efb1a60babebdb117599059c1c7c3cc4954/lib/Compilation.js#L729-L740). This metadata includes a chunk's name (if one was configured) as well as an array of output file names that belong to that chunk. It represents a logical grouping of related files.
 
 Each [`entry`](https://webpack.js.org/concepts/#entry) in a given webpack configuration will lead to at least one chunk. It's possible for some chunks to be created outside of the context of an `entry`, though.
 
