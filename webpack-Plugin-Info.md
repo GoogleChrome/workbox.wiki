@@ -55,7 +55,7 @@ If `importWorkboxFrom` is set to the name of a chunk, then it will be assumed th
 
 ### What's an asset?
 
-An asset is a mapping of a file path to some metadata about the file, like it's contents (exposed via the `.source()` function) and its hash (exposed via the `.hash()` function).
+An asset is a mapping of a file path to some metadata about the file, like it's contents (exposed via the `.source()` function) and its length (exposed via the `.size()` function).
 
 Each file that ends up in the `output` directory after a webpack build completes has a corresponding entry in the compilation's assets.
 
