@@ -1,12 +1,15 @@
-# Background
+This is an overview of how the `workbox-webpack-plugin` interacts with a webpack compilation's output.
 
-Following up from https://github.com/GoogleChrome/workbox/pull/1141#pullrequestreview-84506761, this is an overview of how the `workbox-webpack-plugin` interacts with a webpack compilation's output.
+(It's also a good opportunity to put down my [@jeffposnick] understanding of how everything fits together, and potentially correct any misconceptions that might lead to incorrect behavior.)
 
-(It's also a good opportunity to put down my understanding of how everything fits together, and potentially correct any misconceptions that I've developed which might lead to incorrect behavior.)
+## chunks
 
-# chunks
+### What's a chunk?
 
-## What's a chunk?
+> For big web apps it’s not efficient to put all code into a single file, especially if some blocks of code 
+> are only required under some circumstances. Webpack has a feature to split your codebase into “chunks” 
+> which are loaded on demand. Some other bundlers call them “layers”, “rollups”, or “fragments”. This 
+> feature is called “code splitting”.
 
 webpack includes metadata about "chunks" as part of its compilation output. This metadata includes a chunk's name (if one was configured) as well as an array of output file names that belong to that chunk. It represents a logical grouping of related files.
 
@@ -14,16 +17,16 @@ Each [`entry`](https://webpack.js.org/concepts/#entry) in a given webpack config
 
 A chunk might be anonymous, or it might have a name, depending on the way the `entry` was declared.
 
+*Anonymous chunk definition:*
 ```js
-// Anonymous chunk definition:
 const webpackConfig = {
   entry: './path/to/my/entry/file.js',
   // etc.
 }
 ```
 
+*Named chunk definition:*
 ```js
-// Named chunk definition:
 const webpackConfig = {
   entry: {
     chunk1: './path/to/my/entry/file1.js',
@@ -33,24 +36,24 @@ const webpackConfig = {
 }
 ```
 
-## How does the `workbox-webpack-plugin` deal with chunks?
+### How does the `workbox-webpack-plugin` deal with chunks?
 
 There are a few different ways that the plugin interacts with chunks:
 
-### Whitelisting/blacklisting
+#### Whitelisting/blacklisting
 
 If either `chunks` or `excludeChunks` is passed in as a parameter when constructing the plugin, then those values are used as a whitelist/blacklist when constructing the precache manifest. (This parameter naming seems to be a convention for webpack plugins.)
 
 - If `chunks` is provided, then **only** assets that are associated with those named chunks will be included in the precache manifest.
 - If `excludeChunks` is provided, then assets associated with those named chunks will be excluded from the precache manifest.
 
-### Custom bundle of Workbox runtime code
+#### Custom bundle of Workbox runtime code
 
 If `importWorkboxFrom` is set to the name of a chunk, then it will be assumed that that chunk name corresponds to a custom bundle of the Workbox runtime code. The assets associated with that bundle will be automatically added to `importScripts`, and the chunk's name will be added to `excludeChunks` (since the files added to a service worker via `importScripts` should not be included in the precache manifest).
 
-# assets
+## assets
 
-## What's an asset?
+### What's an asset?
 
 An asset is a mapping of a file path to some metadata about the file, like it's contents (exposed via the `.source()` function) and its hash (exposed via the `.hash()` function).
 
@@ -58,7 +61,7 @@ Each file that ends up in the `output` directory after a webpack build completes
 
 An asset may or may not be associated with a chunk. For instance, plugins can create their own assets and inject them into the build pipeline without creating a corresponding chunk. (The `workbox-webpack-plugin` does this, in fact, by creating two assets: one for the precache manifest file, and the other for the generated service worker file.)
 
-## How does the `workbox-webpack-plugin` deal with assets?
+### How does the `workbox-webpack-plugin` deal with assets?
 
 In general, the plugin will create an entry in the precache manifest for each asset that belongs to the current compilation, regardless of whether the asset is associated with a chunk or not.
 
