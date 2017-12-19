@@ -58,7 +58,7 @@ Each file that ends up in the `output` directory after a webpack build completes
 
 An asset may or may not be associated with a chunk. For instance, plugins can create their own assets and inject them into the build pipeline without creating a corresponding chunk. (The `workbox-webpack-plugin` does this, in fact, by creating two assets: one for the precache manifest file, and the other for the generated service worker file.)
 
-## How does the `workbox-webpack-plugin` deal with chunks?
+## How does the `workbox-webpack-plugin` deal with assets?
 
 In general, the plugin will create an entry in the precache manifest for each asset that belongs to the current compilation, regardless of whether the asset is associated with a chunk or not.
 
