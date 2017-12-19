@@ -1,6 +1,6 @@
 This is an overview of how the `workbox-webpack-plugin` interacts with a webpack compilation's output.
 
-(It's also a good opportunity to put down my [@jeffposnick] understanding of how everything fits together, and potentially correct any misconceptions that might lead to incorrect behavior.)
+(It's also a good opportunity to put down my ([@jeffposnick](https://github.com/jeffposnick)'s) understanding of how everything fits together, and potentially correct any misconceptions that might lead to incorrect behavior.)
 
 ## chunks
 
