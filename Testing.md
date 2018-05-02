@@ -13,7 +13,7 @@ gulp test
 To run the tests for a specific package run:
 
 ```shell
-gulp test --package <Package Name>
+gulp test --package="workbox-something-something"
 ```
 ## Types of Tests
 
