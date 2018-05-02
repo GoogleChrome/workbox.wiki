@@ -4,9 +4,9 @@ Many pieces of the build and test infrastructure will automatically pick up new 
 
 ### New service worker packages only
 
-1. Update https://github.com/GoogleChrome/workbox/blob/master/packages/workbox-build/package.json to include a reference to the new package in `dependencies`.
+1. Update [`packages/workbox-build/package.json`](https://github.com/GoogleChrome/workbox/blob/master/packages/workbox-build/package.json) to include a reference to the new package in `dependencies`.
 
-2. Update `MODULE_KEY_TO_NAME_MAPPING` in https://github.com/GoogleChrome/workbox/blob/master/packages/workbox-sw/controllers/WorkboxSW.mjs to include a mapping between the `workbox.*` namespace and the underlying package name. This mapping should match the `workbox.browserNamespace` metadata found in the new package's `package.json`, e.g.:
+2. Update `MODULE_KEY_TO_NAME_MAPPING` in [`packages/workbox-sw/controllers/WorkboxSW.mjs`](https://github.com/GoogleChrome/workbox/blob/master/packages/workbox-sw/controllers/WorkboxSW.mjs) to include a mapping between the `workbox.*` namespace and the underlying package name. This mapping should match the `workbox.browserNamespace` metadata found in the new package's `package.json`, e.g.:
 
 ```json
 "workbox": {
@@ -16,12 +16,12 @@ Many pieces of the build and test infrastructure will automatically pick up new 
 ```
 
 3. Update various tests that check the number/names of the packages that `workbox-build` knows about to account for the new packages' files:
-- https://github.com/GoogleChrome/workbox/blob/master/test/workbox-build/node/dependency-check.js
-- https://github.com/GoogleChrome/workbox/blob/master/test/workbox-build/node/entry-points/generate-sw.js
-- https://github.com/GoogleChrome/workbox/blob/master/test/workbox-build/node/lib/copy-workbox-libraries.js
-- (potentially others)
+    - [`test/workbox-build/node/dependency-check.js`](https://github.com/GoogleChrome/workbox/blob/master/test/workbox-build/node/dependency-check.js)
+    - [`test/workbox-build/node/entry-points/generate-sw.js`](https://github.com/GoogleChrome/workbox/blob/master/test/workbox-build/node/entry-points/generate-sw.js)
+    - [`test/workbox-build/node/lib/copy-workbox-libraries.js`](https://github.com/GoogleChrome/workbox/blob/master/test/workbox-build/node/lib/copy-workbox-libraries.js)
+    - (potentially others)
 
-4. If this is a package that you expect most developers will use, then include it in https://github.com/GoogleChrome/workbox/blob/master/infra/pr-bot/aggregate-size-plugin.js so that it's size is aggregated into the total size of the Workbox runtime. 
+4. If this is a package that you expect most developers will use, then include it in [`infra/pr-bot/aggregate-size-plugin.js`](https://github.com/GoogleChrome/workbox/blob/master/infra/pr-bot/aggregate-size-plugin.js) so that it's size is aggregated into the total size of the Workbox runtime. 
 
 ### All new packages
 
