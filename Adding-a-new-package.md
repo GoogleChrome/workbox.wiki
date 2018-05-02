@@ -1,4 +1,4 @@
-The following are the steps that need to be taken in order to create a brand-new package as part of the Workbox monorepo. Note that some of the steps assume that you're creating a package that runs in the service worker and can be loaded by `workbox-sw`; if you're creating a node-based build tool, or a package that runs in the `window` context, you'll only need to follow a subset of these.
+The following are the steps that need to be taken in order to create a brand-new package as part of the Workbox monorepo. Note that some of the steps assume that you're creating a package that runs in the service worker and can be loaded by `workbox-sw`; if you're creating a `node`-based build tool, or a package that runs in the `window` context, you'll only need to follow a subset of these.
 
 Many pieces of the build and test infrastructure will automatically pick up new packages without you having to explicitly enable anything, by virtue of a wildcard match for anything under the `packages/` directory.
 
