@@ -26,7 +26,5 @@ Many pieces of the build and test infrastructure will automatically pick up new 
 ### All new packages
 
 1. After publishing to `npm`, ensure that other members of the [`workboxjs` organization](https://www.npmjs.com/settings/workboxjs/members) have `read-write` access for the new project:
-
-```sh
-npm access grant read-write workbox:developers <new-package-name>
-```
+    - Visit the [WorkboxJS npm teams page](https://www.npmjs.com/settings/workboxjs/teams/team/developers/access).
+    - Grant access to the newly published package using the "+ Add Existing Package" button.
