@@ -24,7 +24,9 @@ Many pieces of the build and test infrastructure will automatically pick up new 
 4. If this is a package that you expect most developers will use, then include it in [`infra/pr-bot/aggregate-size-plugin.js`](https://github.com/GoogleChrome/workbox/blob/master/infra/pr-bot/aggregate-size-plugin.js) so that it's size is aggregated into the total size of the Workbox runtime. 
 
 ### All new packages
+
 1. **Pre-publish a `v0.0.1` release to `npm` in order to claim the package name, prior to committing code to GitHub!** This will prevent malicious folks from grabbing our new package name before we get a chance to cut an official Workbox release.
+
 1. After publishing to `npm`, ensure that other members of the [`workboxjs` organization](https://www.npmjs.com/settings/workboxjs/members) have `read-write` access for the new project:
     - Visit the [WorkboxJS npm teams page](https://www.npmjs.com/settings/workboxjs/teams/team/developers/access).
     - Grant access to the newly published package using the "+ Add Existing Package" button.
